@@ -1,0 +1,90 @@
+{
+  "workspace": "/absolute/path/to/BookVideo",
+  "runs_dir": "/absolute/path/to/BookVideo/runs",
+  "resources_dir": "/absolute/path/to/ai-book-video-workflow/resources",
+  "fixed_chinese_font": "/absolute/path/to/chinese-font.ttf",
+  "fixed_chinese_font_family": "BookVideoFixedChinese",
+  "font_probe_text": "读书视频字体检查",
+  "voxcpm_python": "/absolute/path/to/voxcpm-python",
+  "subtitle_python": "/absolute/path/to/subtitle-python",
+  "whisper_model": "base",
+  "weread": {
+    "gateway": "https://i.weread.qq.com/api/agent/gateway",
+    "skill_version": "1.0.4",
+    "request_timeout_seconds": 20,
+    "request_attempts": 3,
+    "retry_backoff_seconds": 0.5,
+    "direct_fallback": true,
+    "highlight_limit": 12,
+    "review_limit": 12,
+    "review_request_count": 20
+  },
+  "voxcpm_cache": "/absolute/path/to/voxcpm-cache",
+  "voxcpm_model": "openbmb/VoxCPM2",
+  "reference_wav": "voice_reference.wav",
+  "prompt_wav": "voice_prompt.wav",
+  "prompt_text": "必须与 voice_prompt.wav 中实际语音完全一致",
+  "bgm": "bgm.mp3",
+  "content": {
+    "narration_body_min_chars": 80,
+    "narration_body_max_chars": 140,
+    "spoken_intro_template": "今天分享的是《{title}》。",
+    "scene_count_min": 4,
+    "scene_count_max": 6,
+    "visual_prompt_min_chars": 20,
+    "caption_translations_required": false
+  },
+  "voxcpm": {
+    "cfg_value": 2.0,
+    "inference_timesteps": 10,
+    "seed": 42,
+    "device": "mps",
+    "load_denoiser": false,
+    "optimize": false,
+    "local_files_only": true
+  },
+  "audio": {
+    "intro_seconds": 2.0,
+    "tail_seconds": 2.0,
+    "fade_seconds": 0.7,
+    "bgm_loop_start_seconds": 0.0,
+    "bgm_loop_segment_seconds": 20.0,
+    "bgm_crossfade_seconds": 0.7,
+    "bgm_fade_in_seconds": 0.4,
+    "bgm_gain_db": 0.0,
+    "bgm_filter": "anull",
+    "voice_filter": "volume=-2dB,highpass=f=70,lowpass=f=13500,acompressor=threshold=-20dB:ratio=2.2:attack=18:release=180:makeup=1.5,aecho=0.7:0.14:34:0.06,loudnorm=I=-16:TP=-1.5:LRA=8,aresample=48000",
+    "limiter_limit": 0.944,
+    "mix_output_gain_db": -1.5,
+    "mix_mode": "static_bed"
+  },
+  "captions": {
+    "safe_width": 900,
+    "font_size": 60,
+    "zh_font_stack": ["BookVideoFixedChinese"],
+    "zh_font_weight": 700,
+    "english_safe_width": 860,
+    "english_font_size": 28,
+    "bottom_offset": 620,
+    "minimum_alignment_coverage": 0.8,
+    "language": "zh",
+    "compute_type": "int8",
+    "whisper_device": "cpu",
+    "beam_size": 5,
+    "vad_filter": false,
+    "word_timestamps": true
+  },
+  "brand": {
+    "handle": "",
+    "bottom_offset": 132,
+    "font_size": 30
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "resolution": "portrait",
+    "render_quality": "standard"
+  },
+  "preflight_cache_hours": 168
+}

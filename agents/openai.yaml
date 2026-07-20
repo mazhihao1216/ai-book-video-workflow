@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Book Video Workflow"
+  short_description: "Create short, validated book-review videos"
+  default_prompt: "Use $ai-book-video-workflow to write a 3–4 sentence Chinese narration and 4–6 image prompts, then produce the validated book-review video from my matching images."
